@@ -1,0 +1,6 @@
+candidate_id,model_family,weighting,accuracy,precision,recall,f1,roc_auc,pr_auc,brier,fpr,fnr,tn,fp,fn,tp,preventive_pr_auc,preventive_recall_at_50,episodes_predicted_within_30m,episodes_total,false_warning_episodes,mean_lead_time_min
+logreg_default,LogisticRegression,default,0.9927,1.0,0.9474,0.973,0.9998,0.9987,0.0065,0.0,0.0526,237,0,2,36,0.9798,0.7778,2,2,0,22.5
+catboost_default_0,CatBoost,default,0.9855,1.0,0.8947,0.9444,0.9998,0.9986,0.0114,0.0,0.1053,237,0,4,34,0.9765,0.5556,2,2,0,19.5
+lightgbm_balanced_4,LightGBM,balanced,0.9855,0.9722,0.9211,0.9459,0.9996,0.9973,0.0113,0.0042,0.0789,236,1,3,35,0.9536,0.6667,2,2,0,22.5
+xgboost_default_0,XGBoost,default,0.9891,1.0,0.9211,0.9589,0.9996,0.9973,0.0114,0.0,0.0789,237,0,3,35,0.9536,0.6667,2,2,0,22.5
+trend_baseline,TemperatureTrendBaseline,none,0.9745,0.9697,0.8421,0.9014,0.9988,0.9923,0.0152,0.0042,0.1579,236,1,6,32,0.8409,0.3333,1,2,0,16.0

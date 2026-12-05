@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+catboost_info/
+.env
+Data/cold_chain.db
+Data/cold_chain.db-*
+*.log
+.DS_Store

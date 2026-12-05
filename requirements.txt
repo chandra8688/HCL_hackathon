@@ -1,0 +1,26 @@
+pandas==2.2.2
+numpy==2.2.6
+openpyxl==3.1.5
+PyYAML==6.0.3
+scikit-learn==1.4.2
+lightgbm==4.7.0
+xgboost==3.4.1
+catboost==1.2.10
+shap==0.54.1
+joblib==1.5.3
+matplotlib==3.8.4
+seaborn==0.13.2
+pyarrow==24.0.0
+fastapi==0.140.13
+uvicorn==0.51.0
+python-multipart==0.0.32
+pydantic==2.13.4
+streamlit==1.42.0
+plotly==5.22.0
+requests==2.34.2
+protobuf==4.25.8
+nbformat==5.11.1
+nbconvert==7.17.2
+pytest==9.1.1
+# Optional PostgreSQL driver (SQLite demo mode works out of the box):
+# psycopg2-binary>=2.9.9

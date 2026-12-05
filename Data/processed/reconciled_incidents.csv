@@ -1,0 +1,98 @@
+reconciliation_status,shipment_id,carrier_ref,vehicle_id,equipment_id,incident_category,s1_alert_id,s1_alert_type,s1_created_utc,s1_latest_status,s1_severity,s2_carrier_alert_id,s2_event_type,s2_event_utc,s2_status,s2_severity,time_diff_min,status_conflict_flag,severity_conflict_flag,in_telemetry_window
+s1_internal_only,SH1001,CR5001,VH100,RF200,excursion,ALT100,Excursion Prediction,2026-11-20 04:30:00,Open,Low,,,,,,,False,False,True
+s1_internal_only,SH1001,CR5001,VH100,RF200,excursion,ALT148,Excursion Prediction,2026-11-23 07:30:00,Resolved,Low,,,,,,,False,False,False
+s1_internal_only,SH1002,CR5002,VH100,RF200,cooling_equipment,ALT107,Equipment Risk,2026-11-20 11:30:00,Investigating,Critical,,,,,,,False,False,True
+s1_internal_only,SH1002,CR5002,VH100,RF200,cooling_equipment,ALT155,Equipment Risk,2026-11-23 14:30:00,Open,Critical,,,,,,,False,False,False
+s1_internal_only,SH1003,CR5003,VH100,RF200,sensor_anomaly,ALT114,Sensor Anomaly,2026-11-20 18:30:00,Closed,High,,,,,,,False,False,False
+s1_internal_only,SH1003,CR5003,VH100,RF200,sensor_anomaly,ALT162,Sensor Anomaly,2026-11-24 06:30:00,Investigating,High,,,,,,,False,False,False
+s1_internal_only,SH1004,CR5004,VH101,RF201,monitoring_gap,ALT121,Monitoring Gap,2026-11-21 10:30:00,Acknowledged,Medium,,,,,,,False,False,False
+s1_internal_only,SH1004,CR5004,VH101,RF201,monitoring_gap,ALT169,Monitoring Gap,2026-11-24 13:30:00,Closed,Medium,,,,,,,False,False,False
+matched_s1_s2,SH1005,CR5005,VH101,RF201,excursion,ALT001,Excursion Prediction,2026-11-20 05:00:00,Closed,Critical,CALT105,Temperature excursion,2026-11-20 13:50:00,Investigating,Critical,530.0,True,False,True
+s1_internal_only,SH1005,CR5005,VH101,RF201,excursion,ALT128,Excursion Prediction,2026-11-21 17:30:00,Resolved,Low,,,,,,,False,False,False
+s1_internal_only,SH1006,CR5006,VH101,RF201,cooling_equipment,ALT135,Equipment Risk,2026-11-22 09:30:00,Open,Critical,,,,,,,False,False,False
+s2_carrier_only,SH1007,CR5007,VH102,RF202,delivery_status,,,,,,CALT307,Delivery confirmation,2026-11-20 16:20:00,Closed,Low,,True,False,True
+s1_internal_only,SH1007,CR5007,VH102,RF202,sensor_anomaly,ALT002,Sensor Anomaly,2026-11-20 06:00:00,Investigating,Medium,,,,,,,False,False,False
+s1_internal_only,SH1007,CR5007,VH102,RF202,sensor_anomaly,ALT142,Sensor Anomaly,2026-11-22 16:30:00,Investigating,High,,,,,,,False,False,False
+s1_internal_only,SH1008,CR5008,VH102,RF202,monitoring_gap,ALT101,Monitoring Gap,2026-11-20 05:30:00,Acknowledged,Medium,,,,,,,False,False,False
+s1_internal_only,SH1008,CR5008,VH102,RF202,monitoring_gap,ALT149,Monitoring Gap,2026-11-23 08:30:00,Closed,Medium,,,,,,,False,False,False
+matched_s1_s2,SH1009,CR5009,VH102,RF202,cooling_equipment,ALT003,Equipment Risk,2026-11-20 07:00:00,Investigating,High,CALT009,Cooling instability,2026-11-21 09:10:00,Open,High,1570.0,True,False,True
+s1_internal_only,SH1009,CR5009,VH102,RF202,excursion,ALT108,Excursion Prediction,2026-11-20 12:30:00,Resolved,Low,,,,,,,False,False,False
+s1_internal_only,SH1009,CR5009,VH102,RF202,excursion,ALT156,Excursion Prediction,2026-11-23 15:30:00,Acknowledged,Low,,,,,,,False,False,False
+matched_s1_s2,SH1010,CR5010,VH103,RF203,excursion,ALT005,Actual Excursion,2026-11-21 06:00:00,Open,Critical,CALT110,Temperature excursion,2026-11-21 10:50:00,Investigating,Critical,290.0,True,False,True
+s1_internal_only,SH1010,CR5010,VH103,RF203,cooling_equipment,ALT115,Equipment Risk,2026-11-21 04:30:00,Open,Critical,,,,,,,False,False,False
+s1_internal_only,SH1010,CR5010,VH103,RF203,cooling_equipment,ALT163,Equipment Risk,2026-11-24 07:30:00,Resolved,Critical,,,,,,,False,False,False
+s1_internal_only,SH1011,CR5011,VH103,RF203,sensor_anomaly,ALT122,Sensor Anomaly,2026-11-21 11:30:00,Investigating,High,,,,,,,False,False,True
+s1_internal_only,SH1011,CR5011,VH103,RF203,sensor_anomaly,ALT170,Sensor Anomaly,2026-11-24 14:30:00,Open,High,,,,,,,False,False,False
+s1_internal_only,SH1012,CR5012,VH103,RF203,monitoring_gap,ALT129,Monitoring Gap,2026-11-21 18:30:00,Closed,Medium,,,,,,,False,False,False
+s1_internal_only,SH1013,CR5013,VH104,RF204,excursion,ALT136,Excursion Prediction,2026-11-22 10:30:00,Acknowledged,Low,,,,,,,False,False,False
+s2_carrier_only,SH1014,CR5014,VH104,RF204,delivery_status,,,,,,CALT314,Delivery confirmation,2026-11-21 15:20:00,Closed,Low,,True,False,True
+s1_internal_only,SH1014,CR5014,VH104,RF204,excursion,ALT006,Excursion Prediction,2026-11-21 07:00:00,Open,Critical,,,,,,,False,False,False
+s1_internal_only,SH1014,CR5014,VH104,RF204,cooling_equipment,ALT143,Equipment Risk,2026-11-22 17:30:00,Resolved,Critical,,,,,,,False,False,False
+s2_carrier_only,SH1015,CR5015,VH104,RF204,excursion,,,,,,CALT115,Temperature excursion,2026-11-21 15:50:00,Investigating,Critical,,False,False,True
+s1_internal_only,SH1015,CR5015,VH104,RF204,sensor_anomaly,ALT102,Sensor Anomaly,2026-11-20 06:30:00,Investigating,High,,,,,,,False,False,False
+s1_internal_only,SH1015,CR5015,VH104,RF204,sensor_anomaly,ALT150,Sensor Anomaly,2026-11-23 09:30:00,Open,High,,,,,,,False,False,False
+s1_internal_only,SH1016,CR5016,VH105,RF205,monitoring_gap,ALT109,Monitoring Gap,2026-11-20 13:30:00,Closed,Medium,,,,,,,False,False,False
+s1_internal_only,SH1016,CR5016,VH105,RF205,monitoring_gap,ALT004,Monitoring Gap,2026-11-21 05:00:00,Open,Medium,,,,,,,False,False,False
+s1_internal_only,SH1016,CR5016,VH105,RF205,monitoring_gap,ALT157,Monitoring Gap,2026-11-23 16:30:00,Investigating,Medium,,,,,,,False,False,False
+s1_internal_only,SH1017,CR5017,VH105,RF205,excursion,ALT116,Excursion Prediction,2026-11-21 05:30:00,Acknowledged,Low,,,,,,,False,False,False
+s1_internal_only,SH1017,CR5017,VH105,RF205,excursion,ALT164,Excursion Prediction,2026-11-24 08:30:00,Closed,Low,,,,,,,False,False,False
+matched_s1_s2,SH1018,CR5018,VH105,RF205,cooling_equipment,ALT123,Equipment Risk,2026-11-21 12:30:00,Resolved,Critical,CALT018,Cooling instability,2026-11-22 10:10:00,Open,High,1300.0,True,True,True
+s1_internal_only,SH1018,CR5018,VH105,RF205,cooling_equipment,ALT171,Equipment Risk,2026-11-24 15:30:00,Acknowledged,Critical,,,,,,,False,False,False
+s1_internal_only,SH1019,CR5019,VH106,RF206,sensor_anomaly,ALT130,Sensor Anomaly,2026-11-22 04:30:00,Open,High,,,,,,,False,False,False
+matched_s1_s2,SH1020,CR5020,VH106,RF206,excursion,ALT007,Excursion Prediction,2026-11-22 05:00:00,Open,Critical,CALT120,Temperature excursion,2026-11-22 12:50:00,Investigating,Critical,470.0,True,False,True
+s1_internal_only,SH1020,CR5020,VH106,RF206,monitoring_gap,ALT137,Monitoring Gap,2026-11-22 11:30:00,Investigating,Medium,,,,,,,False,False,True
+s2_carrier_only,SH1021,CR5021,VH106,RF206,delivery_status,,,,,,CALT321,Delivery confirmation,2026-11-22 14:20:00,Closed,Low,,True,False,True
+s1_internal_only,SH1021,CR5021,VH106,RF206,excursion,ALT144,Excursion Prediction,2026-11-22 18:30:00,Closed,Low,,,,,,,False,False,False
+s1_internal_only,SH1022,CR5022,VH107,RF207,cooling_equipment,ALT103,Equipment Risk,2026-11-20 07:30:00,Resolved,Critical,,,,,,,False,False,False
+s1_internal_only,SH1022,CR5022,VH107,RF207,cooling_equipment,ALT151,Equipment Risk,2026-11-23 10:30:00,Acknowledged,Critical,,,,,,,False,False,False
+s1_internal_only,SH1023,CR5023,VH107,RF207,sensor_anomaly,ALT110,Sensor Anomaly,2026-11-20 14:30:00,Open,High,,,,,,,False,False,False
+s1_internal_only,SH1023,CR5023,VH107,RF207,sensor_anomaly,ALT158,Sensor Anomaly,2026-11-23 17:30:00,Resolved,High,,,,,,,False,False,False
+s1_internal_only,SH1024,CR5024,VH107,RF207,monitoring_gap,ALT117,Monitoring Gap,2026-11-21 06:30:00,Investigating,Medium,,,,,,,False,False,False
+s1_internal_only,SH1024,CR5024,VH107,RF207,monitoring_gap,ALT165,Monitoring Gap,2026-11-24 09:30:00,Open,Medium,,,,,,,False,False,False
+matched_s1_s2,SH1025,CR5025,VH108,RF208,excursion,ALT172,Excursion Prediction,2026-11-24 16:30:00,Investigating,Low,CALT125,Temperature excursion,2026-11-23 09:50:00,Investigating,Critical,1840.0,False,True,True
+s1_internal_only,SH1025,CR5025,VH108,RF208,excursion,ALT124,Excursion Prediction,2026-11-21 13:30:00,Closed,Low,,,,,,,False,False,False
+s1_internal_only,SH1026,CR5026,VH108,RF208,cooling_equipment,ALT131,Equipment Risk,2026-11-22 05:30:00,Acknowledged,Critical,,,,,,,False,False,False
+matched_s1_s2,SH1027,CR5027,VH108,RF208,cooling_equipment,ALT009,Cooling Instability,2026-11-22 07:00:00,Investigating,High,CALT027,Cooling instability,2026-11-23 11:10:00,Open,High,1690.0,True,False,True
+s1_internal_only,SH1027,CR5027,VH108,RF208,cooling_equipment,ALT008,Cooling Instability,2026-11-22 06:00:00,Closed,High,,,,,,,False,False,False
+s1_internal_only,SH1027,CR5027,VH108,RF208,sensor_anomaly,ALT138,Sensor Anomaly,2026-11-22 12:30:00,Resolved,High,,,,,,,False,False,False
+s2_carrier_only,SH1028,CR5028,VH109,RF209,delivery_status,,,,,,CALT328,Delivery confirmation,2026-11-23 13:20:00,Closed,Low,,True,False,True
+s1_internal_only,SH1028,CR5028,VH109,RF209,monitoring_gap,ALT145,Monitoring Gap,2026-11-23 04:30:00,Open,Medium,,,,,,,False,False,False
+s1_internal_only,SH1029,CR5029,VH109,RF209,excursion,ALT104,Excursion Prediction,2026-11-20 08:30:00,Closed,Low,,,,,,,False,False,False
+s1_internal_only,SH1029,CR5029,VH109,RF209,excursion,ALT152,Excursion Prediction,2026-11-23 11:30:00,Investigating,Low,,,,,,,False,False,True
+s2_carrier_only,SH1030,CR5030,VH109,RF209,excursion,,,,,,CALT130,Temperature excursion,2026-11-23 14:50:00,Investigating,Critical,,False,False,True
+s1_internal_only,SH1030,CR5030,VH109,RF209,cooling_equipment,ALT111,Equipment Risk,2026-11-20 15:30:00,Acknowledged,Critical,,,,,,,False,False,False
+s1_internal_only,SH1030,CR5030,VH109,RF209,cooling_equipment,ALT159,Equipment Risk,2026-11-23 18:30:00,Closed,Critical,,,,,,,False,False,False
+s1_internal_only,SH1031,CR5031,VH110,RF210,sensor_anomaly,ALT118,Sensor Anomaly,2026-11-21 07:30:00,Resolved,High,,,,,,,False,False,False
+s1_internal_only,SH1031,CR5031,VH110,RF210,sensor_anomaly,ALT166,Sensor Anomaly,2026-11-24 10:30:00,Acknowledged,High,,,,,,,False,False,False
+s1_internal_only,SH1032,CR5032,VH110,RF210,monitoring_gap,ALT125,Monitoring Gap,2026-11-21 14:30:00,Open,Medium,,,,,,,False,False,False
+s1_internal_only,SH1032,CR5032,VH110,RF210,monitoring_gap,ALT173,Monitoring Gap,2026-11-24 17:30:00,Resolved,Medium,,,,,,,False,False,False
+s1_internal_only,SH1033,CR5033,VH110,RF210,excursion,ALT132,Excursion Prediction,2026-11-22 06:30:00,Investigating,Low,,,,,,,False,False,False
+s1_internal_only,SH1034,CR5034,VH111,RF211,cooling_equipment,ALT139,Equipment Risk,2026-11-22 13:30:00,Closed,Critical,,,,,,,False,False,False
+s2_carrier_only,SH1035,CR5035,VH111,RF211,excursion,,,,,,CALT135,Temperature excursion,2026-11-24 11:50:00,Investigating,Critical,,False,False,True
+s2_carrier_only,SH1035,CR5035,VH111,RF211,delivery_status,,,,,,CALT335,Delivery confirmation,2026-11-24 12:20:00,Closed,Low,,True,False,True
+s1_internal_only,SH1035,CR5035,VH111,RF211,sensor_anomaly,ALT146,Sensor Anomaly,2026-11-23 05:30:00,Acknowledged,High,,,,,,,False,False,False
+matched_s1_s2,SH1036,CR5036,VH111,RF211,cooling_equipment,ALT011,Cooling Instability,2026-11-23 06:00:00,Acknowledged,High,CALT036,Cooling instability,2026-11-24 12:10:00,Open,High,1810.0,True,False,True
+s1_internal_only,SH1036,CR5036,VH111,RF211,monitoring_gap,ALT105,Monitoring Gap,2026-11-20 09:30:00,Open,Medium,,,,,,,False,False,False
+s1_internal_only,SH1036,CR5036,VH111,RF211,cooling_equipment,ALT010,Equipment Risk,2026-11-23 05:00:00,Resolved,High,,,,,,,False,False,False
+s1_internal_only,SH1036,CR5036,VH111,RF211,excursion,ALT012,Actual Excursion,2026-11-23 07:00:00,Open,Critical,,,,,,,False,False,False
+s1_internal_only,SH1036,CR5036,VH111,RF211,monitoring_gap,ALT153,Monitoring Gap,2026-11-23 12:30:00,Resolved,Medium,,,,,,,False,False,False
+s1_internal_only,SH1037,CR5037,VH112,RF212,excursion,ALT112,Excursion Prediction,2026-11-20 16:30:00,Investigating,Low,,,,,,,False,False,False
+s1_internal_only,SH1037,CR5037,VH112,RF212,excursion,ALT160,Excursion Prediction,2026-11-24 04:30:00,Open,Low,,,,,,,False,False,False
+s1_internal_only,SH1038,CR5038,VH112,RF212,cooling_equipment,ALT119,Equipment Risk,2026-11-21 08:30:00,Closed,Critical,,,,,,,False,False,False
+s1_internal_only,SH1038,CR5038,VH112,RF212,cooling_equipment,ALT167,Equipment Risk,2026-11-24 11:30:00,Investigating,Critical,,,,,,,False,False,True
+s1_internal_only,SH1039,CR5039,VH112,RF212,sensor_anomaly,ALT126,Sensor Anomaly,2026-11-21 15:30:00,Acknowledged,High,,,,,,,False,False,False
+s1_internal_only,SH1039,CR5039,VH112,RF212,sensor_anomaly,ALT174,Sensor Anomaly,2026-11-24 18:30:00,Closed,High,,,,,,,False,False,False
+s2_carrier_only,SH1040,CR5040,VH113,RF213,excursion,,,,,,CALT140,Temperature excursion,2026-11-24 16:50:00,Investigating,Critical,,False,False,True
+s1_internal_only,SH1040,CR5040,VH113,RF213,monitoring_gap,ALT133,Monitoring Gap,2026-11-22 07:30:00,Resolved,Medium,,,,,,,False,False,False
+s1_internal_only,SH1041,CR5041,VH113,RF213,excursion,ALT140,Excursion Prediction,2026-11-22 14:30:00,Open,Low,,,,,,,False,False,False
+s1_internal_only,SH1042,CR5042,VH113,RF213,cooling_equipment,ALT147,Equipment Risk,2026-11-23 06:30:00,Investigating,Critical,,,,,,,False,False,False
+s1_internal_only,SH1043,CR5043,VH114,RF214,sensor_anomaly,ALT106,Sensor Anomaly,2026-11-20 10:30:00,Acknowledged,High,,,,,,,False,False,False
+s1_internal_only,SH1043,CR5043,VH114,RF214,sensor_anomaly,ALT154,Sensor Anomaly,2026-11-23 13:30:00,Closed,High,,,,,,,False,False,False
+s1_internal_only,SH1044,CR5044,VH114,RF214,monitoring_gap,ALT113,Monitoring Gap,2026-11-20 17:30:00,Resolved,Medium,,,,,,,False,False,False
+s1_internal_only,SH1044,CR5044,VH114,RF214,monitoring_gap,ALT161,Monitoring Gap,2026-11-24 05:30:00,Acknowledged,Medium,,,,,,,False,False,False
+s2_carrier_only,SH1045,CR5045,VH114,RF214,cooling_equipment,,,,,,CALT045,Cooling instability,2026-11-25 13:10:00,Open,High,,False,False,True
+matched_s1_s2,SH1045,CR5045,VH114,RF214,excursion,ALT168,Excursion Prediction,2026-11-24 12:30:00,Resolved,Low,CALT145,Temperature excursion,2026-11-25 13:50:00,Investigating,Critical,1520.0,True,True,True
+s1_internal_only,SH1045,CR5045,VH114,RF214,excursion,ALT120,Excursion Prediction,2026-11-21 09:30:00,Open,Low,,,,,,,False,False,False
+s1_internal_only,SH1046,CR5046,VH115,RF215,cooling_equipment,ALT127,Equipment Risk,2026-11-21 16:30:00,Investigating,Critical,,,,,,,False,False,False
+s1_internal_only,SH1047,CR5047,VH115,RF215,sensor_anomaly,ALT134,Sensor Anomaly,2026-11-22 08:30:00,Closed,High,,,,,,,False,False,False
+s1_internal_only,SH1048,CR5048,VH115,RF215,monitoring_gap,ALT141,Monitoring Gap,2026-11-22 15:30:00,Acknowledged,Medium,,,,,,,False,False,False
