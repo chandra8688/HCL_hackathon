@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: hcl-hackathon-backend
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-backend.txt
+    startCommand: python -m uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: COLDCHAIN_ENV
+        value: production
+      - key: COLDCHAIN_SECRET_KEY
+        generateValue: true
+      - key: COLDCHAIN_DB_PATH
+        value: Data/cold_chain.db
+      - key: ALLOWED_ORIGINS
+        value: "*"
+      - key: DEMO_OPERATOR_PASSWORD
+        sync: false
+      - key: DEMO_SUPERVISOR_PASSWORD
+        sync: false
+      - key: DEMO_QUALITY_PASSWORD
+        sync: false

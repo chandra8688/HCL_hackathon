@@ -7,7 +7,8 @@ import pandas as pd
 import streamlit as st
 
 from frontend.api_client import api_request
-from src.config import get_project_root
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
 
 def render_model_performance(token: str) -> None:
@@ -44,7 +45,7 @@ def render_model_performance(token: str) -> None:
         "(2) The validation and held-out test partitions each contain 7 independent shipments (2 excursion episodes each), so near-perfect metrics reflect this benchmark dataset rather than universal generalization."
     )
 
-    figs_dir = get_project_root() / "reports" / "figures"
+    figs_dir = PROJECT_ROOT / "reports" / "figures"
     for fname, cap in [
         ("roc_pr_curves.png", "Validation ROC & Precision-Recall Curves"),
         ("reliability_diagram.png", "Probability Calibration Reliability Diagram"),

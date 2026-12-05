@@ -76,15 +76,31 @@ def init_db(db_path: str | Path | None = None) -> Path:
     return path
 
 
+def is_production_env() -> bool:
+    """Return True when running in a deployed cloud environment."""
+    return (
+        os.environ.get("COLDCHAIN_ENV", "").strip().lower() == "production"
+        or bool(os.environ.get("RENDER"))
+        or bool(os.environ.get("RAILWAY_ENVIRONMENT"))
+    )
+
+
 def seed_default_users(db_path: str | Path | None = None) -> None:
-    """Insert demonstration accounts if absent (credentials configurable via env vars)."""
-    defaults = [
-        ("operator1", os.environ.get("DEMO_OPERATOR_PASSWORD", "operator123"), "Operator"),
-        ("supervisor1", os.environ.get("DEMO_SUPERVISOR_PASSWORD", "supervisor123"), "Supervisor"),
-        ("quality1", os.environ.get("DEMO_QUALITY_PASSWORD", "quality123"), "Quality"),
+    """Insert accounts if absent. In production, passwords must come from env vars."""
+    prod = is_production_env()
+    account_specs = [
+        ("operator1", "DEMO_OPERATOR_PASSWORD", "operator123", "Operator"),
+        ("supervisor1", "DEMO_SUPERVISOR_PASSWORD", "supervisor123", "Supervisor"),
+        ("quality1", "DEMO_QUALITY_PASSWORD", "quality123", "Quality"),
     ]
     with transaction(db_path) as conn:
-        for username, pwd, role in defaults:
+        for username, env_var, local_default, role in account_specs:
+            pwd = os.environ.get(env_var, "").strip()
+            if not pwd:
+                if prod:
+                    # Do not expose default passwords in cloud deployments
+                    continue
+                pwd = local_default
             existing = conn.execute("SELECT user_id FROM users WHERE username = ?", (username,)).fetchone()
             if existing is None:
                 conn.execute(

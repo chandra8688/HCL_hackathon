@@ -31,11 +31,11 @@ st.set_page_config(
 def _render_login() -> None:
     st.title("Intelligent Cold Chain Logistics Control Center")
     st.subheader("Sign In")
-    st.caption("Demo accounts: `operator1` / `operator123`, `supervisor1` / `supervisor123`, `quality1` / `quality123` (configurable via env).")
+    st.caption("Sign in with your assigned Operator, Supervisor, or Quality credentials.")
 
     with st.form("login_form"):
-        username = st.text_input("Username", value="supervisor1")
-        password = st.text_input("Password", type="password", value="supervisor123")
+        username = st.text_input("Username", placeholder="Enter username")
+        password = st.text_input("Password", type="password", placeholder="Enter password")
         submitted = st.form_submit_button("Login", use_container_width=True)
 
     if submitted:
@@ -143,18 +143,23 @@ def main() -> None:
     if sim_status.get("playback_state") == "offline":
         return
 
-    if page == "Fleet Overview":
-        render_fleet_overview(token, sim_status)
-    elif page == "Shipment Details":
-        render_shipment_details(token, sim_status)
-    elif page == "Alert Management":
-        render_alert_management(token, user, sim_status)
-    elif page == "Equipment & Reconciliation":
-        render_equipment_and_incidents(token)
-    elif page == "Operational Analytics":
-        render_operational_analytics(token)
-    elif page == "Model Performance":
-        render_model_performance(token)
+    try:
+        if page == "Fleet Overview":
+            render_fleet_overview(token, sim_status)
+        elif page == "Shipment Details":
+            render_shipment_details(token, sim_status)
+        elif page == "Alert Management":
+            render_alert_management(token, user, sim_status)
+        elif page == "Equipment & Reconciliation":
+            render_equipment_and_incidents(token)
+        elif page == "Operational Analytics":
+            render_operational_analytics(token)
+        elif page == "Model Performance":
+            render_model_performance(token)
+    except ApiError as err:
+        st.error(str(err))
+        if "401" in str(err):
+            st.info("Session expired or backend restarted. Click **Logout** in the sidebar and sign in again.")
 
     if sim_status.get("playback_state") == "running":
         time.sleep(2.0)

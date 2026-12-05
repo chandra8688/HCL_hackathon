@@ -4,7 +4,11 @@ __pycache__/
 .ipynb_checkpoints/
 catboost_info/
 .env
+.streamlit/secrets.toml
 Data/cold_chain.db
 Data/cold_chain.db-*
+Data/raw/
+docs/
+Usecase.zip
 *.log
 .DS_Store

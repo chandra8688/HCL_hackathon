@@ -7,21 +7,29 @@ import hashlib
 import hmac
 import json
 import os
+import secrets
 import time
 from typing import Any, Callable, Dict
 
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
-from database.db import query_one, verify_password
+from database.db import is_production_env, query_one, verify_password
 
 
 _DEFAULT_DEV_SECRET = "coldchain-local-dev-secret-change-me"
+_EPHEMERAL_PROD_SECRET = secrets.token_hex(32)
 security_scheme = HTTPBearer(auto_error=False)
 
 
 def _get_secret() -> bytes:
-    return os.environ.get("COLDCHAIN_SECRET_KEY", _DEFAULT_DEV_SECRET).encode("utf-8")
+    configured = os.environ.get("COLDCHAIN_SECRET_KEY", "").strip()
+    if configured:
+        return configured.encode("utf-8")
+    if is_production_env():
+        # Never sign production tokens with a known public default secret
+        return _EPHEMERAL_PROD_SECRET.encode("utf-8")
+    return _DEFAULT_DEV_SECRET.encode("utf-8")
 
 
 def authenticate_user(username: str, password: str, db_path: str | None = None) -> Dict[str, Any] | None:

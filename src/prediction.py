@@ -9,14 +9,11 @@ from typing import Any, Dict, List, Tuple
 import joblib
 import numpy as np
 import pandas as pd
-from catboost import CatBoostClassifier
-from lightgbm import LGBMClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, brier_score_loss, f1_score, precision_score, recall_score, roc_auc_score
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
-from xgboost import XGBClassifier
 
 from src.config import load_config, resolve_path
 from src.feature_engineering import MODEL1_FEATURES
@@ -123,6 +120,11 @@ def train_and_tune_candidates(
     cfg: Dict[str, Any] | None = None,
 ) -> Dict[str, Any]:
     """Train Logistic Regression, LightGBM, XGBoost, CatBoost, and Trend baseline on train; tune on val."""
+    # Lazy-import gradient boosting training libraries so cloud inference stays lightweight
+    from catboost import CatBoostClassifier
+    from lightgbm import LGBMClassifier
+    from xgboost import XGBClassifier
+
     cfg = cfg or load_config()
     seed = int(cfg["splitting"]["random_seed"])
     n_pos = int((y_train == 1).sum())

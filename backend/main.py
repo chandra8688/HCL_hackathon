@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import threading
 import time
 from contextlib import asynccontextmanager
@@ -12,8 +13,9 @@ from typing import Any, Dict, List, Optional
 import joblib
 import pandas as pd
 from fastapi import Depends, FastAPI, HTTPException, Query, status
+from fastapi.middleware.cors import CORSMiddleware
 
-# Import predictive/lightgbm stack before shap/matplotlib
+# Import prediction stack before shap/matplotlib
 from src.prediction import load_predictive_model, load_predictive_splits
 from src.anomaly_detection import load_anomaly_model
 from src.config import load_config, resolve_path
@@ -48,13 +50,43 @@ from database.db import get_db_path, init_db, query_all, query_one
 from database.import_data import get_equipment_incident_summary, import_historical_data
 
 
+REQUIRED_MODEL_FILES = (
+    "predictive_model.joblib",
+    "anomaly_model.joblib",
+    "preprocessing.joblib",
+    "model_metadata.json",
+)
+
+REQUIRED_PROCESSED_FILES = (
+    "integrated_telemetry.parquet",
+    "s1_telemetry_clean.parquet",
+    "s2_telemetry_clean.parquet",
+    "shipment_mapping.csv",
+    "s1_alert_lifecycle_summary.csv",
+    "s1_alerts_processed.csv",
+    "s2_incidents_processed.csv",
+    "reconciled_incidents.csv",
+    "model1_train.parquet",
+    "model1_val.parquet",
+    "model1_test.parquet",
+)
+
+
+def verify_deployment_artifacts(cfg: Dict[str, Any]) -> None:
+    """Verify required models, metadata, and processed runtime files exist (case-exact paths)."""
+    models_dir = resolve_path(cfg["paths"]["models_dir"], cfg)
+    proc_dir = resolve_path(cfg["paths"]["processed_data_dir"], cfg)
+    missing = [str(models_dir / f) for f in REQUIRED_MODEL_FILES if not (models_dir / f).exists()]
+    missing.extend(str(proc_dir / f) for f in REQUIRED_PROCESSED_FILES if not (proc_dir / f).exists())
+    if missing:
+        raise RuntimeError(f"Required runtime artifacts missing on deployment machine: {missing}")
+
+
 def load_runtime_state(db_path: str | Path | None = None) -> Dict[str, Any]:
     """Load config, DB, saved models, metadata, and SHAP explainer once per process."""
     cfg = load_config()
+    verify_deployment_artifacts(cfg)
     models_dir = resolve_path(cfg["paths"]["models_dir"], cfg)
-    for fname in ("predictive_model.joblib", "anomaly_model.joblib", "preprocessing.joblib", "model_metadata.json"):
-        if not (models_dir / fname).exists():
-            raise RuntimeError(f"Required model artifact missing: {models_dir / fname}. Run Phase 6 first.")
 
     resolved_db = init_db(db_path)
     if query_one("SELECT COUNT(*) AS cnt FROM shipments", db_path=resolved_db)["cnt"] == 0:
@@ -121,6 +153,15 @@ def create_app(db_path: str | Path | None = None, enable_scheduler: bool = True)
         version="1.0.0",
         lifespan=lifespan,
     )
+    allowed_origins_raw = os.environ.get("ALLOWED_ORIGINS", "*").strip()
+    allowed_origins = [o.strip() for o in allowed_origins_raw.split(",") if o.strip()] or ["*"]
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=allowed_origins,
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
 
     def _rt() -> Dict[str, Any]:
         if "runtime" not in state:
@@ -128,6 +169,15 @@ def create_app(db_path: str | Path | None = None, enable_scheduler: bool = True)
         return state["runtime"]
 
     # ---------------- System Endpoints ----------------
+    @app.get("/")
+    def root() -> Dict[str, Any]:
+        return {
+            "service": "Intelligent Cold Chain Logistics Monitoring API",
+            "status": "running",
+            "docs": "/docs",
+            "health": "/health",
+        }
+
     @app.get("/health")
     def health() -> Dict[str, Any]:
         rt = _rt()
@@ -639,3 +689,10 @@ def create_app(db_path: str | Path | None = None, enable_scheduler: bool = True)
 
 
 app = create_app()
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    port = int(os.environ.get("PORT", 8000))
+    uvicorn.run("backend.main:app", host="0.0.0.0", port=port)

@@ -1,0 +1,7 @@
+# Lightweight Streamlit frontend dependencies (mirror of frontend/requirements.txt)
+streamlit==1.42.0
+pandas==2.2.2
+numpy==2.2.6
+plotly==5.22.0
+requests==2.34.2
+protobuf==4.25.8

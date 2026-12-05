@@ -56,12 +56,19 @@ Or start manually in two terminals:
 python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 python -m streamlit run frontend/app.py --server.port 8501
 ```
-Open `http://127.0.0.1:8501`. Demo login accounts (configurable via `.env`):
-- **Supervisor**: `supervisor1` / `supervisor123`
-- **Operator**: `operator1` / `operator123`
-- **Quality**: `quality1` / `quality123`
+Open `http://127.0.0.1:8501`. Configure account passwords in `.env` (`DEMO_SUPERVISOR_PASSWORD`, `DEMO_OPERATOR_PASSWORD`, `DEMO_QUALITY_PASSWORD`) before starting; in local development mode only, local fallback test accounts exist if env vars are unset, whereas cloud production (`COLDCHAIN_ENV=production`) requires explicit env var passwords.
 
-## 7. Demonstration Guide (5–8 Minutes)
+## 7. Cloud Deployment (Render + Streamlit Community Cloud)
+- **Python Version**: Pinned to **`3.12.10`** via `.python-version`, `runtime.txt`, and `render.yaml` (`PYTHON_VERSION=3.12.10`), preserving `scikit-learn==1.4.2` compatibility without Python 3.14 wheel build failures.
+- **Split Dependencies**:
+  - Backend (Render): `requirements-backend.txt` (runtime inference uses saved `LogisticRegression` + `IsolationForest` + `SHAP`; training-only packages `xgboost`, `lightgbm`, `catboost` live in `requirements-training.txt`)
+  - Frontend (Streamlit Community Cloud): `frontend/requirements.txt` (also `requirements-frontend.txt`)
+  - Full local dev + training + notebooks + tests: `requirements.txt`
+- **Backend Config (`hcl-hackathon-backend`)**: `render.yaml`, `railway.toml`, `Procfile` (`python -m uvicorn backend.main:app --host 0.0.0.0 --port $PORT`, health check `/health`).
+- **Frontend Config**: Deploy `frontend/app.py` with **Python 3.12** selected in Streamlit Cloud Advanced Settings and set `API_BASE_URL` in Streamlit Secrets (template in `.streamlit/secrets.toml.example`).
+- **Storage Note**: SQLite (`COLDCHAIN_DB_PATH`) auto-initializes historical data on boot without overwriting existing data; however, SQLite on a free Render instance is ephemeral across restarts/redeploys unless a persistent disk is attached or `database/db.py` is migrated to PostgreSQL using `database/schema_postgres.sql`.
+
+## 8. Demonstration Guide (5–8 Minutes)
 1. Explain the cold-chain problem & dual-source architecture (`S1 Logistics` + `S2 Carrier`).
 2. Log into Streamlit as `supervisor1` and inspect **Fleet Overview** KPIs & ranked shipments.
 3. In the sidebar, select **`SH1045 (Predictive + Fault + S2 Missing)`**, click **Start**, and step through events to watch arrival-time replay (`rec_utc` order) raise risk `%` before the actual breach.
@@ -69,7 +76,7 @@ Open `http://127.0.0.1:8501`. Demo login accounts (configurable via `.env`):
 5. Open **Alert Management**, inspect `Excursion Prediction` / `Equipment Risk` / `Monitoring Gap` alerts, demonstrate overdue SLA escalation, acknowledge, assign to `operator1`, investigate, log corrective action, resolve, and close with Supervisor authorization, inspecting the append-only audit timeline.
 6. Open **Equipment & Reconciliation** (`RF211` / `RF202` recurring flags + S1/S2 discrepancies), **Operational Analytics** (trends, response times, CSV export), and **Model Performance**.
 
-## 8. Known Limitations
+## 9. Known Limitations
 - Historical dataset contains `0` lower-temperature excursions; lower-bound warnings rely on the physical trend guardrail.
 - Only `7` shipments each in validation and test limits statistical power; near-perfect metrics reflect this benchmark dataset.
 - Local prototype uses SQLite (`Data/cold_chain.db`) when PostgreSQL is unavailable; `database/schema_postgres.sql` provides the PostgreSQL schema.

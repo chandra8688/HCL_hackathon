@@ -1,0 +1,15 @@
+# FastAPI backend, SQLite DB, SHAP, and saved sklearn ML inference dependencies (Python 3.12.10)
+# Training-only packages (xgboost, lightgbm, catboost) are separated into requirements-training.txt
+pandas==2.2.2
+numpy==2.2.6
+scipy==1.13.0
+PyYAML==6.0.3
+scikit-learn==1.4.2
+shap==0.54.1
+joblib==1.5.3
+matplotlib==3.8.4
+pyarrow==24.0.0
+fastapi==0.140.13
+uvicorn==0.51.0
+python-multipart==0.0.32
+pydantic==2.13.4
